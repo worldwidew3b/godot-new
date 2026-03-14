@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://bk34o5dd4qajb"]
+
+[ext_resource type="Script" uid="uid://dm8cexu7kpqgb" path="res://gun.gd" id="1_dk5gl"]
+[ext_resource type="Texture2D" uid="uid://c2txnrwrnyrfb" path="res://sprites/fBhhoMF.png" id="1_vk1bi"]
+[ext_resource type="AudioStream" uid="uid://dxtit6us1uita" path="res://vystrel-ruzhia.mp3" id="3_kw0bs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk5gl"]
+atlas = ExtResource("1_vk1bi")
+region = Rect2(234, 0, 117, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw0bs"]
+atlas = ExtResource("1_vk1bi")
+region = Rect2(351, 0, 117, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8iju2"]
+atlas = ExtResource("1_vk1bi")
+region = Rect2(0, 0, 117, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vd5q"]
+atlas = ExtResource("1_vk1bi")
+region = Rect2(117, 0, 117, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pr6yj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk5gl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kw0bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8iju2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vd5q")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_kw0bs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_8iju2"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+
+[sub_resource type="Animation" id="Animation_7vd5q"]
+resource_name = "shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.26666668, 0.43333334, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [&"default", &"default", &"default", &"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.2, 0.36666667, 0.53333336),
+"transitions": PackedFloat32Array(0.6372803, 0.68302095, 0.6597539, 1),
+"update": 1,
+"values": [1, 3, 2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pr6yj"]
+_data = {
+&"RESET": SubResource("Animation_kw0bs"),
+&"idle": SubResource("Animation_8iju2"),
+&"shoot": SubResource("Animation_7vd5q")
+}
+
+[node name="Gun" type="Node3D" unique_id=1658586695]
+script = ExtResource("1_dk5gl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1185794787]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1996146553]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=1865542437]
+texture_filter = 3
+position = Vector2(4, -198)
+scale = Vector2(3.9957266, 2.9444444)
+sprite_frames = SubResource("SpriteFrames_pr6yj")
+frame = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=415361886]
+libraries/ = SubResource("AnimationLibrary_pr6yj")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=314501641]
+stream = ExtResource("3_kw0bs")
